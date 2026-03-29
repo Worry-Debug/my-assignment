@@ -445,21 +445,27 @@
       .vertical-img-wrapper {
         min-height: 180px;
       }
+
       .vertical-img {
         min-height: 180px;
       }
+
       .vertical-content {
         padding: 1rem;
       }
+
       .vertical-content h3 {
         font-size: 1.1rem;
       }
+
       .vertical-content p {
         font-size: 0.85rem;
       }
+
       .highlight-item {
         min-width: 60px;
       }
+
       .highlight-number {
         font-size: 0.9rem;
       }
@@ -468,7 +474,13 @@
 </head>
 
 <body>
-
+  <!-- 音乐嵌入 -->
+  <audio id="bgMusic" src="./image/海阔天空钢琴版.mp3" preload="auto" loop="false"></audio>
+  <div id="musicControl"
+    style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); padding: 10px 16px; border-radius: 40px; cursor: pointer; color: white; font-size: 14px; display: flex; align-items: center; gap: 8px; font-family: system-ui, sans-serif; box-shadow: 0 2px 8px rgba(0,0,0,0.2);">
+    <i class="fas fa-music"></i>
+    <span id="musicBtnText">播放音乐</span>
+  </div>
   <!-- 第1屏：封面 -->
   <section class="section" id="hero">
     <img class="hero-bg" src="./image/汕尾品清湖.jpg" alt="汕尾背景图">
@@ -559,7 +571,8 @@
         <!-- 图片1：交通变化 - 广汕高铁 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgTrafficCover" src="./image/汕尾站.jpg" alt="广汕高铁" onerror="this.style.backgroundColor='#3b82f6'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%233b82f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E广汕高铁%3C/text%3E%3C/svg%3E'">
+            <img class="vertical-img" id="imgTrafficCover" src="./image/汕尾站.jpg" alt="广汕高铁"
+              onerror="this.style.backgroundColor='#3b82f6'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%233b82f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E广汕高铁%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-train"></i></div>
@@ -572,7 +585,8 @@
         <!-- 图片2：产业变化 - 海上风电/高新区 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgIndustryCover" src="./image/海上风电.jpg" alt="汕尾海上风电" onerror="this.style.backgroundColor='#10b981'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%2310b981\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E海上风电%3C/text%3E%3C/svg%3E'">
+            <img class="vertical-img" id="imgIndustryCover" src="./image/海上风电.jpg" alt="汕尾海上风电"
+              onerror="this.style.backgroundColor='#10b981'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%2310b981\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E海上风电%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-wind"></i></div>
@@ -585,7 +599,8 @@
         <!-- 图片3：增速变化 - GDP增长图表 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgGrowthCover" src="./image/汕尾GDP.png" alt="汕尾GDP增速图表" onerror="this.style.backgroundColor='#f59e0b'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23f59e0b\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3EGDP增长%3C/text%3E%3C/svg%3E'">
+            <img class="vertical-img" id="imgGrowthCover" src="./image/汕尾GDP.png" alt="汕尾GDP增速图表"
+              onerror="this.style.backgroundColor='#f59e0b'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23f59e0b\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3EGDP增长%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-chart-line"></i></div>
@@ -751,6 +766,53 @@
       document.head.appendChild(style);
     }
     createParticles();
+
+    //音乐相关逻辑
+    (function () {
+      const audio = document.getElementById('bgMusic');
+      const control = document.getElementById('musicControl');
+      const btnText = document.getElementById('musicBtnText');
+      let isPlaying = false;
+      audio.volume = 0.08;
+      // 尝试自动播放（静音尝试后取消静音，但多数浏览器仍会阻止有声播放）
+      // 更好的做法：等待用户第一次点击页面任意位置时播放
+      function playMusic() {
+        if (isPlaying) return;
+        audio.play().then(() => {
+          isPlaying = true;
+          btnText.innerText = '暂停音乐';
+        }).catch(err => {
+          console.log('自动播放被阻止，需要用户交互');
+          btnText.innerText = '点击播放音乐';
+          // 监听全局一次点击后播放
+          document.body.addEventListener('click', function once() {
+            audio.play().then(() => {
+              isPlaying = true;
+              btnText.innerText = '暂停音乐';
+            }).catch(e => console.log('播放失败', e));
+            document.body.removeEventListener('click', once);
+          });
+        });
+      }
+
+      // 用户点击控制按钮
+      control.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (isPlaying) {
+          audio.pause();
+          isPlaying = false;
+          btnText.innerText = '播放音乐';
+        } else {
+          audio.play().then(() => {
+            isPlaying = true;
+            btnText.innerText = '暂停音乐';
+          }).catch(err => console.log('播放失败', err));
+        }
+      });
+
+      // 页面加载后尝试自动播放
+      window.addEventListener('load', playMusic);
+    })();
   </script>
 </body>
 

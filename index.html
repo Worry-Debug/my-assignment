@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>从经济洼地到融湾先锋 | 广东走在前列之我见</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 20px;
+    }
+
+    .section {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .container {
+      max-width: 1000px;
+      width: 100%;
+      margin: 0 auto;
+      z-index: 2;
+    }
+
+    /* 封面背景 */
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      filter: brightness(0.95);
+    }
+
+    .overlay-dark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.1) 100%);
+      z-index: 1;
+    }
+
+    .hero-title {
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      margin-bottom: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 1.3rem;
+      color: rgba(255, 255, 255, 0.9);
+      font-weight: 400;
+      margin-bottom: 2rem;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: white;
+      font-size: 0.9rem;
+      animation: bounce 2s infinite;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 0.7;
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(10px);
+        opacity: 1;
+      }
+    }
+
+    /* 数据圆环 */
+    .stats-compare {
+      display: flex;
+      gap: 2rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+
+    .stat-circle {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+      border-radius: 50%;
+      width: 200px;
+      height: 200px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.1);
+      transition: transform 0.3s;
+    }
+
+    .stat-circle:hover {
+      transform: scale(1.05);
+    }
+
+    .stat-circle .stat-number {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .stat-circle .stat-label {
+      font-size: 1rem;
+      color: #334155;
+      margin-top: 0.5rem;
+    }
+
+    /* 卡片布局 */
+    .cards-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 2rem 1.5rem;
+      flex: 1;
+      min-width: 240px;
+      box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      text-align: center;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.12);
+    }
+
+    .card-icon {
+      font-size: 2.8rem;
+      color: #2563eb;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+    }
+
+    .card p {
+      color: #334155;
+      font-size: 0.95rem;
+    }
+
+    /* 第4屏：垂直大图展示 */
+    .vertical-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+
+    .vertical-card {
+      display: flex;
+      flex-wrap: wrap;
+      background: white;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .vertical-card:hover {
+      transform: translateX(8px);
+      box-shadow: 0 20px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    .vertical-img-wrapper {
+      flex: 1.2;
+      min-width: 280px;
+      overflow: hidden;
+      background: #f1f5f9;
+    }
+
+    .vertical-img {
+      width: 100%;
+      height: 100%;
+      min-height: 260px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .vertical-card:hover .vertical-img {
+      transform: scale(1.05);
+    }
+
+    .vertical-content {
+      flex: 1;
+      padding: 2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .vertical-icon {
+      font-size: 2.2rem;
+      color: #2563eb;
+    }
+
+    .vertical-content h3 {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .vertical-content p {
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    .vertical-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #2563eb;
+      padding: 0.3rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    /* 数据卡片特殊样式（第三张） */
+    .data-vertical {
+      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    }
+
+    .data-vertical .vertical-content {
+      color: white;
+    }
+
+    .data-vertical .vertical-content h3 {
+      color: white;
+    }
+
+    .data-vertical .vertical-content p {
+      color: rgba(255, 255, 255, 0.9);
+    }
+
+    .data-vertical .vertical-badge {
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+    }
+
+    .data-vertical .vertical-icon {
+      color: white;
+    }
+
+    .data-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .data-stat-block {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(4px);
+      padding: 0.5rem 1rem;
+      border-radius: 1rem;
+      text-align: center;
+      min-width: 100px;
+    }
+
+    .data-stat-number {
+      font-size: 1.4rem;
+      font-weight: 800;
+    }
+
+    .data-stat-label {
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    .trend-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      width: fit-content;
+    }
+
+    /* 数据高亮样式（用于第三张卡片，与图片搭配） */
+    .data-highlights {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 0.5rem 0;
+    }
+
+    .highlight-item {
+      background: #f1f5f9;
+      padding: 0.4rem 0.8rem;
+      border-radius: 0.75rem;
+      text-align: center;
+      min-width: 90px;
+    }
+
+    .highlight-number {
+      display: block;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #1e3a8a;
+    }
+
+    .highlight-label {
+      display: block;
+      font-size: 0.7rem;
+      color: #475569;
+    }
+
+    .trend-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #eef2ff;
+      padding: 0.3rem 0.8rem;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #2563eb;
+      margin: 0.5rem 0;
+      width: fit-content;
+    }
+
+    .trend-tag i {
+      font-size: 0.7rem;
+    }
+
+    @media (max-width: 768px) {
+      .data-highlights {
+        gap: 0.5rem;
+      }
+
+      .highlight-item {
+        min-width: 70px;
+        padding: 0.3rem 0.5rem;
+      }
+
+      .highlight-number {
+        font-size: 1rem;
+      }
+    }
+
+    /* 引用框 */
+    .quote-box {
+      background: linear-gradient(135deg, #e6f0ff 0%, #f0f4ff 100%);
+      border-radius: 2rem;
+      padding: 2rem;
+      text-align: center;
+      border-left: 6px solid #2563eb;
+      margin: 2rem 0;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    /* 结尾粒子效果 */
+    .particle-bg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .footer-quote {
+      font-size: 1.8rem;
+      font-weight: 600;
+      text-align: center;
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 1.5rem;
+    }
+
+    /* 入场动画 */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.8s ease;
+    }
+
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+
+      .container {
+        padding: 0 1rem;
+      }
+
+      .cards-grid {
+        flex-direction: column;
+      }
+
+      .vertical-card {
+        flex-direction: column;
+      }
+
+      .vertical-img-wrapper {
+        min-height: 220px;
+      }
+
+      .vertical-content {
+        padding: 1.5rem;
+      }
+
+      .vertical-content h3 {
+        font-size: 1.3rem;
+      }
+
+      .stat-circle {
+        width: 150px;
+        height: 150px;
+      }
+
+      .stat-circle .stat-number {
+        font-size: 2rem;
+      }
+
+      .footer-quote {
+        font-size: 1.3rem;
+      }
+
+      .data-stats-row {
+        gap: 0.5rem;
+      }
+
+      .data-stat-block {
+        min-width: 70px;
+        padding: 0.3rem 0.6rem;
+      }
+
+      .data-stat-number {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 第1屏：封面 -->
+  <section class="section" id="hero">
+    <img class="hero-bg" src="./image/汕尾品清湖.jpg" alt="汕尾背景图">
+    <div class="overlay-dark"></div>
+    <div class="container" style="text-align: center; position: relative; z-index: 2;">
+      <h1 class="hero-title fade-up visible">从“经济洼地”到“融湾先锋”</h1>
+      <p class="hero-sub fade-up visible" style="transition-delay: 0.1s;">我对广东区域协调发展的三点看法</p>
+      <div style="margin-top: 2rem;" class="fade-up visible">
+        <span
+          style="background: rgba(255,255,255,0.2); backdrop-filter: blur(8px); padding: 0.5rem 1.2rem; border-radius: 40px; color: white; font-size: 0.9rem;">
+          <i class="fas fa-map-marker-alt"></i> 汕尾 · 融湾先行者
+        </span>
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <i class="fas fa-chevron-down"></i>
+      <span>滚动探索</span>
+    </div>
+  </section>
+
+  <!-- 第2屏：问题呈现 -->
+  <section class="section" id="problem">
+    <div class="container">
+      <div class="fade-up">
+        <h2 style="font-size: 2.2rem; margin-bottom: 1rem; text-align: center;">广东“走在前列”，最大的短板在哪里？</h2>
+        <p style="text-align: center; color: #475569; margin-bottom: 1rem;">GDP总量全国第一，但区域发展不平衡仍是突出矛盾</p>
+      </div>
+      <div class="stats-compare fade-up">
+        <div class="stat-circle">
+          <div class="stat-number" id="percentPrd">0%</div>
+          <div class="stat-label">珠三角 GDP占比</div>
+        </div>
+        <div class="stat-circle">
+          <div class="stat-number" id="percentEast">0%</div>
+          <div class="stat-label">粤东西北 GDP占比</div>
+        </div>
+      </div>
+      <div class="quote-box fade-up">
+        <i class="fas fa-quote-left"
+          style="font-size: 2rem; color: #2563eb; opacity: 0.6; margin-bottom: 0.5rem; display: inline-block;"></i>
+        <p style="font-size: 1.2rem; font-weight: 500; margin: 0.5rem 0; line-height: 1.4;">
+          “城乡区域发展不平衡是广东高质量发展的最大短板。”
+        </p>
+        <p style="color: #475569; margin-top: 0.5rem;">—— 习近平总书记对广东的重要指示</p>
+      </div>
+      <div class="fade-up" style="text-align: center; margin-top: 1rem;">
+        <p style="color: #334155; font-size: 1rem;">广东要真正“走在前列”，不能只看珠三角有多强，更要看粤东西北能不能跟上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第3屏：核心观点 -->
+  <section class="section" id="ideas">
+    <div class="container">
+      <div class="fade-up" style="text-align: center;">
+        <h2 style="font-size: 2rem;">我的核心看法：从“对口帮扶”升级为“利益共享”</h2>
+        <p style="color: #475569; margin-top: 0.5rem;">深汕协作的进阶版，让珠三角与粤东西北成为“发展共同体”</p>
+      </div>
+      <div class="cards-grid">
+        <div class="card fade-up">
+          <div class="card-icon"><i class="fas fa-industry"></i></div>
+          <h3>产业共建</h3>
+          <p>从“转移”到“共生”，共建产业链上下游，而非简单搬迁。</p>
+        </div>
+        <div class="card fade-up">
+          <div class="card-icon"><i class="fas fa-exchange-alt"></i></div>
+          <h3>反向飞地</h3>
+          <p>在深圳设“汕尾创新岛”，研发在珠三角，转化在汕尾。</p>
+        </div>
+        <div class="card fade-up">
+          <div class="card-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>税收分成</h3>
+          <p>共建园区税收两地共享，让帮扶有动力、合作可持续。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 第4屏：汕尾的启示 - 垂直大图展示（三张风格一致） -->
+  <section class="section" id="evidence">
+    <div class="container">
+      <div class="fade-up" style="text-align: center; margin-bottom: 2rem;">
+        <h2 style="font-size: 2rem;">汕尾的启示：这条路走得通</h2>
+        <p>从“省尾国角”到“融湾先锋”，三个变化见证逆袭</p>
+      </div>
+
+      <div class="vertical-gallery">
+        <!-- 图片1：交通变化 - 广汕高铁 -->
+        <div class="vertical-card fade-up">
+          <div class="vertical-img-wrapper">
+            <img class="vertical-img" id="imgTrafficCover" src="./image/汕尾站.jpg" alt="广汕高铁">
+          </div>
+          <div class="vertical-content">
+            <div class="vertical-icon"><i class="fas fa-train"></i></div>
+            <h3>广汕高铁开通</h3>
+            <p>融入大湾区“1小时生活圈”，从广州到汕尾缩短至1小时</p>
+            <span class="vertical-badge">2023年通车</span>
+          </div>
+        </div>
+
+        <!-- 图片2：产业变化 - 海上风电/高新区 -->
+        <div class="vertical-card fade-up">
+          <div class="vertical-img-wrapper">
+            <img class="vertical-img" id="imgIndustryCover" src="./image/海上风电.jpg" alt="汕尾海上风电">
+          </div>
+          <div class="vertical-content">
+            <div class="vertical-icon"><i class="fas fa-wind"></i></div>
+            <h3>产业从无到有</h3>
+            <p>电子信息、海上风电等高端产业落地汕尾高新区</p>
+            <span class="vertical-badge">2021-2025崛起</span>
+          </div>
+        </div>
+
+        <!-- 图片3：增速变化 - GDP增长图表（与前两张风格一致） -->
+        <div class="vertical-card fade-up">
+          <div class="vertical-img-wrapper">
+            <img class="vertical-img" id="imgGrowthCover" src="./image/汕尾GDP.png" alt="汕尾GDP增速图表">
+          </div>
+          <div class="vertical-content">
+            <div class="vertical-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>增速领跑全省</h3>
+            <p>汕尾GDP增速连续多年位居全省前列，成为东翼黑马</p>
+            <div class="data-highlights">
+              <div class="highlight-item">
+                <span class="highlight-number">5.5%</span>
+                <span class="highlight-label">年均增速·全省第二</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-number">1500亿+</span>
+                <span class="highlight-label">2024年GDP</span>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-number">12.7%</span>
+                <span class="highlight-label">财政收入增长</span>
+              </div>
+            </div>
+            <div class="trend-tag">
+              <i class="fas fa-arrow-up"></i>
+              <span>增速领跑全省 · 东翼黑马</span>
+            </div>
+            <span class="vertical-badge">全省前列</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up"
+        style="margin-top: 2rem; background: #eef2ff; padding: 1rem; border-radius: 1rem; text-align: center;">
+        <i class="fas fa-lightbulb" style="color: #2563eb; margin-right: 0.5rem;"></i>
+        汕尾的逆袭不是偶然，是机制创新的结果 → 只要机制对头，后发地区完全可以借势起飞。
+      </div>
+    </div>
+  </section>
+
+  <!-- 第5屏：我的期待 + 结语 -->
+  <section class="section" id="vision">
+    <div class="particle-bg" id="particles"></div>
+    <div class="container" style="text-align: center;">
+      <div class="fade-up">
+        <i class="fas fa-chalkboard-user"
+          style="font-size: 3rem; color: #2563eb; margin-bottom: 1rem; display: inline-block;"></i>
+        <div class="footer-quote">让“汕尾经验”成为“广东样板”</div>
+        <p style="max-width: 700px; margin: 1rem auto; font-size: 1.1rem;">
+          建议广东在全省推广“利益共享型”协作机制，<br>让每一个粤东西北的城市，都能像汕尾一样找到自己的“融湾之路”。</p>
+        <div style="margin: 2rem auto; width: 80px; height: 3px; background: #2563eb;"></div>
+        <p style="font-weight: 500;">作为汕尾人，我期待家乡不仅是“珠三角的后花园”，<br>更是广东“走在前列”的新引擎。</p>
+        <p style="margin-top: 2rem; font-size: 0.95rem; color: #475569;">广东的“走在前列”，不应该是珠三角的“独角戏”，而应该是全省的“大合唱”。</p>
+        <p style="margin-top: 3rem;"><i class="fas fa-laptop-code"></i> 分享人：吴万锐 | 新时代 广东走在前列之我见</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // 数字滚动动画
+    function animateNumber(element, target, suffix = '%') {
+      if (!element) return;
+      let start = 0;
+      const duration = 1500;
+      const stepTime = 20;
+      const steps = duration / stepTime;
+      const increment = target / steps;
+      let current = 0;
+      if (element._interval) clearInterval(element._interval);
+      element._interval = setInterval(() => {
+        current += increment;
+        if (current >= target) {
+          element.innerText = target + suffix;
+          clearInterval(element._interval);
+          element._interval = null;
+        } else {
+          element.innerText = Math.floor(current) + suffix;
+        }
+      }, stepTime);
+    }
+
+    // 交叉观察器
+    const observerOptions = { threshold: 0.3 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const fades = entry.target.querySelectorAll('.fade-up');
+          fades.forEach(el => {
+            if (!el.classList.contains('visible')) {
+              el.classList.add('visible');
+            }
+          });
+          if (entry.target.id === 'problem') {
+            const pctElement = document.getElementById('percentPrd');
+            const eastElement = document.getElementById('percentEast');
+            if (pctElement && pctElement.innerText === '0%') {
+              animateNumber(pctElement, 80, '%');
+              animateNumber(eastElement, 18, '%');
+            }
+          }
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.section').forEach(section => {
+      observer.observe(section);
+      const fades = section.querySelectorAll('.fade-up');
+      fades.forEach(el => el.classList.remove('visible'));
+    });
+
+    setTimeout(() => {
+      const heroFades = document.querySelectorAll('#hero .fade-up');
+      heroFades.forEach(el => {
+        if (!el.classList.contains('visible')) el.classList.add('visible');
+      });
+    }, 100);
+
+    setTimeout(() => {
+      const problemSection = document.getElementById('problem');
+      if (problemSection) {
+        const rect = problemSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight && rect.bottom > 0) {
+          const fades = problemSection.querySelectorAll('.fade-up');
+          fades.forEach(el => {
+            if (!el.classList.contains('visible')) el.classList.add('visible');
+          });
+          const pctElement = document.getElementById('percentPrd');
+          if (pctElement && pctElement.innerText === '0%') {
+            animateNumber(pctElement, 80, '%');
+            animateNumber(document.getElementById('percentEast'), 18, '%');
+          }
+        }
+      }
+    }, 500);
+
+    // 粒子效果
+    function createParticles() {
+      const container = document.getElementById('particles');
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < 40; i++) {
+        const particle = document.createElement('div');
+        particle.style.position = 'absolute';
+        const size = Math.random() * 5 + 2;
+        particle.style.width = size + 'px';
+        particle.style.height = size + 'px';
+        particle.style.background = `rgba(37, 99, 235, ${Math.random() * 0.4 + 0.2})`;
+        particle.style.borderRadius = '50%';
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.animation = `floatParticle ${Math.random() * 12 + 8}s infinite ease-in-out`;
+        particle.style.animationDelay = Math.random() * 5 + 's';
+        particle.style.opacity = Math.random() * 0.4;
+        container.appendChild(particle);
+      }
+    }
+
+    if (!document.querySelector('#particleStyle')) {
+      const style = document.createElement('style');
+      style.id = 'particleStyle';
+      style.innerText = `@keyframes floatParticle {
+            0% { transform: translateY(0px) translateX(0px); opacity: 0; }
+            20% { opacity: 0.5; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-80px) translateX(30px); opacity: 0; }
+        }`;
+      document.head.appendChild(style);
+    }
+    createParticles();
+  </script>
+</body>
+
+</html>

@@ -223,14 +223,19 @@
       min-width: 280px;
       overflow: hidden;
       background: #f1f5f9;
+      /* 确保容器有高度，防止坍塌 */
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .vertical-img {
       width: 100%;
-      height: 100%;
+      height: auto;
       min-height: 260px;
       object-fit: cover;
       transition: transform 0.5s ease;
+      display: block;
     }
 
     .vertical-card:hover .vertical-img {
@@ -274,71 +279,7 @@
       width: fit-content;
     }
 
-    /* 数据卡片特殊样式（第三张） */
-    .data-vertical {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-    }
-
-    .data-vertical .vertical-content {
-      color: white;
-    }
-
-    .data-vertical .vertical-content h3 {
-      color: white;
-    }
-
-    .data-vertical .vertical-content p {
-      color: rgba(255, 255, 255, 0.9);
-    }
-
-    .data-vertical .vertical-badge {
-      background: rgba(255, 255, 255, 0.2);
-      color: white;
-    }
-
-    .data-vertical .vertical-icon {
-      color: white;
-    }
-
-    .data-stats-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem;
-      margin: 0.5rem 0;
-    }
-
-    .data-stat-block {
-      background: rgba(255, 255, 255, 0.15);
-      backdrop-filter: blur(4px);
-      padding: 0.5rem 1rem;
-      border-radius: 1rem;
-      text-align: center;
-      min-width: 100px;
-    }
-
-    .data-stat-number {
-      font-size: 1.4rem;
-      font-weight: 800;
-    }
-
-    .data-stat-label {
-      font-size: 0.7rem;
-      opacity: 0.9;
-    }
-
-    .trend-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.2);
-      padding: 0.4rem 1rem;
-      border-radius: 30px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      width: fit-content;
-    }
-
-    /* 数据高亮样式（用于第三张卡片，与图片搭配） */
+    /* 数据高亮样式（用于第三张卡片） */
     .data-highlights {
       display: flex;
       flex-wrap: wrap;
@@ -383,21 +324,6 @@
 
     .trend-tag i {
       font-size: 0.7rem;
-    }
-
-    @media (max-width: 768px) {
-      .data-highlights {
-        gap: 0.5rem;
-      }
-
-      .highlight-item {
-        min-width: 70px;
-        padding: 0.3rem 0.5rem;
-      }
-
-      .highlight-number {
-        font-size: 1rem;
-      }
     }
 
     /* 引用框 */
@@ -445,6 +371,7 @@
       transform: translateY(0);
     }
 
+    /* 手机端优化 */
     @media (max-width: 768px) {
       .hero-title {
         font-size: 2.2rem;
@@ -458,12 +385,24 @@
         flex-direction: column;
       }
 
+      /* 垂直卡片改为上下布局 */
       .vertical-card {
         flex-direction: column;
       }
 
+      /* 图片容器固定高度，防止坍塌 */
       .vertical-img-wrapper {
+        min-width: auto;
+        width: 100%;
         min-height: 220px;
+        max-height: 260px;
+      }
+
+      .vertical-img {
+        width: 100%;
+        height: 100%;
+        min-height: 220px;
+        object-fit: cover;
       }
 
       .vertical-content {
@@ -487,17 +426,42 @@
         font-size: 1.3rem;
       }
 
-      .data-stats-row {
+      .data-highlights {
         gap: 0.5rem;
       }
 
-      .data-stat-block {
+      .highlight-item {
         min-width: 70px;
-        padding: 0.3rem 0.6rem;
+        padding: 0.3rem 0.5rem;
       }
 
-      .data-stat-number {
+      .highlight-number {
         font-size: 1rem;
+      }
+    }
+
+    /* 小屏手机进一步优化 */
+    @media (max-width: 480px) {
+      .vertical-img-wrapper {
+        min-height: 180px;
+      }
+      .vertical-img {
+        min-height: 180px;
+      }
+      .vertical-content {
+        padding: 1rem;
+      }
+      .vertical-content h3 {
+        font-size: 1.1rem;
+      }
+      .vertical-content p {
+        font-size: 0.85rem;
+      }
+      .highlight-item {
+        min-width: 60px;
+      }
+      .highlight-number {
+        font-size: 0.9rem;
       }
     }
   </style>
@@ -595,7 +559,7 @@
         <!-- 图片1：交通变化 - 广汕高铁 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgTrafficCover" src="./image/汕尾站.jpg" alt="广汕高铁">
+            <img class="vertical-img" id="imgTrafficCover" src="./image/汕尾站.jpg" alt="广汕高铁" onerror="this.style.backgroundColor='#3b82f6'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%233b82f6\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E广汕高铁%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-train"></i></div>
@@ -608,7 +572,7 @@
         <!-- 图片2：产业变化 - 海上风电/高新区 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgIndustryCover" src="./image/海上风电.jpg" alt="汕尾海上风电">
+            <img class="vertical-img" id="imgIndustryCover" src="./image/海上风电.jpg" alt="汕尾海上风电" onerror="this.style.backgroundColor='#10b981'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%2310b981\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3E海上风电%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-wind"></i></div>
@@ -621,7 +585,7 @@
         <!-- 图片3：增速变化 - GDP增长图表 -->
         <div class="vertical-card fade-up">
           <div class="vertical-img-wrapper">
-            <img class="vertical-img" id="imgGrowthCover" src="./image/汕尾GDP.png" alt="汕尾GDP增速图表">
+            <img class="vertical-img" id="imgGrowthCover" src="./image/汕尾GDP.png" alt="汕尾GDP增速图表" onerror="this.style.backgroundColor='#f59e0b'; this.src='data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 400 300\'%3E%3Crect width=\'400\' height=\'300\' fill=\'%23f59e0b\'/%3E%3Ctext x=\'50%25\' y=\'50%25\' fill=\'white\' text-anchor=\'middle\' dy=\'.3em\'%3EGDP增长%3C/text%3E%3C/svg%3E'">
           </div>
           <div class="vertical-content">
             <div class="vertical-icon"><i class="fas fa-chart-line"></i></div>
